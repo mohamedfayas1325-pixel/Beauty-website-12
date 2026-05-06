@@ -1,0 +1,104 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Edit Product - Beauty Store{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Edit Product</h1>
+    <div class="btn-toolbar mb-md-0">
+        <a href="{{ url_for('admin.products') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Products
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="name" name="name" value="{{ product.name }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-control" id="category" name="category">
+                                <option value="">Select Category</option>
+                                <option value="Skincare" {% if product.category == 'Skincare' %}selected{% endif %}>Skincare</option>
+                                <option value="Makeup" {% if product.category == 'Makeup' %}selected{% endif %}>Makeup</option>
+                                <option value="Body Care" {% if product.category == 'Body Care' %}selected{% endif %}>Body Care</option>
+                                <option value="Hair Care" {% if product.category == 'Hair Care' %}selected{% endif %}>Hair Care</option>
+                                <option value="Fragrance" {% if product.category == 'Fragrance' %}selected{% endif %}>Fragrance</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="4" required>{{ product.description }}</textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="price" class="form-label">Price (₹)</label>
+                            <input type="number" class="form-control" id="price" name="price" step="0.01" min="0" value="{{ product.price }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="stock" class="form-label">Stock Quantity</label>
+                            <input type="number" class="form-control" id="stock" name="stock" min="0" value="{{ product.stock }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="image" class="form-label">Product Image</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            {% if product.image_url %}
+                            <small class="text-muted d-block mt-1">Current: {{ product.image_url }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="is_active" name="is_active" {% if product.is_active %}checked{% endif %}>
+                            <label class="form-check-label" for="is_active">
+                                Product is active (visible to customers)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-pink">
+                            <i class="fas fa-save me-2"></i>Update Product
+                        </button>
+                        <a href="{{ url_for('admin.products') }}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow">
+            <div class="card-header">
+                <h6 class="m-0 font-weight-bold">Product Preview</h6>
+            </div>
+            <div class="card-body">
+                {% if product.image_url %}
+                <img src="{{ product.image_url }}" class="img-fluid rounded mb-3" alt="{{ product.name }}">
+                {% else %}
+                <div class="bg-light rounded d-flex align-items-center justify-content-center mb-3" style="height: 200px;">
+                    <i class="fas fa-image fa-3x text-muted"></i>
+                </div>
+                {% endif %}
+                <h5>{{ product.name }}</h5>
+                <p class="text-muted">{{ product.description[:100] }}{% if product.description|length > 100 %}...{% endif %}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="h4 text-pink">₹{{ "%.2f"|format(product.price) }}</span>
+                    <span class="badge bg-secondary">{{ product.category or 'Uncategorized' }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
